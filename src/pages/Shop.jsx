@@ -1,5 +1,7 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { PiPawPrintFill } from 'react-icons/pi'
 import Navbar from '../components/Navbar'
 import { useCart } from '../context/CartContext'
 
@@ -76,20 +78,79 @@ const categories = [
   'Feeding',
 ]
 
+// Decorative doodles used only on coloured backgrounds
+function DoodlePattern({ variant = 'green' }) {
+  const isGreen = variant === 'green'
+
+  const mainColor = isGreen ? 'text-[#FAF3EF]' : 'text-[#263F35]'
+  const secondColor = isGreen ? 'text-[#E9D2CE]' : 'text-[#95666A]'
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {/* Paw prints */}
+      <PiPawPrintFill className={`absolute left-[8%] top-[14%] h-8 w-8 rotate-[-25deg] ${mainColor} opacity-[0.18]`} />
+
+      <PiPawPrintFill className={`absolute right-[0%] top-[20%] h-12 w-12 rotate-[20deg] ${secondColor} opacity-[0.18]`} />
+
+      <PiPawPrintFill className={`absolute bottom-[5%] left-[38%] h-7 w-7 rotate-[15deg] ${secondColor} opacity-[0.20]`} />
+
+      {/* Stars */}
+      <span className={`absolute left-[28%] top-[12%] text-3xl ${secondColor} opacity-40`}>
+        ✳
+      </span>
+
+      <span className={`absolute right-[30%] top-[65%] text-2xl ${mainColor} opacity-30`}>
+        ✦
+      </span>
+
+      <span className={`absolute bottom-[12%] right-[10%] text-3xl ${secondColor} opacity-40`}>
+        ✧
+      </span>
+
+      {/* Hearts */}
+      <span className={`absolute left-[65%] top-[15%] rotate-12 text-2xl ${mainColor} opacity-30`}>
+        ♡
+      </span>
+
+      <span className={`absolute bottom-[18%] left-[15%] -rotate-12 text-3xl ${secondColor} opacity-40`}>
+        ♡
+      </span>
+
+      {/* Little decorative curves */}
+      <span className={`absolute left-[48%] top-[42%] rotate-12 text-5xl ${mainColor} opacity-20`}>
+        ~
+      </span>
+
+      <span className={`absolute bottom-[10%] right-[42%] -rotate-12 text-4xl ${secondColor} opacity-30`}>
+        〰
+      </span>
+
+      {/* Tiny dots */}
+      <span className={`absolute left-[82%] top-[43%] text-xl ${mainColor} opacity-40`}>
+        ·
+      </span>
+
+      <span className={`absolute left-[20%] bottom-[35%] text-2xl ${secondColor} opacity-40`}>
+        ·
+      </span>
+    </div>
+  )
+}
+
 function Shop() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [searchTerm, setSearchTerm] = useState('')
-  
 
- const {
-  cartItems,
-  addToCart,
-  removeFromCart,
-  cartCount,
-} = useCart()
+  const {
+    cartItems,
+    addToCart,
+    removeFromCart,
+    cartCount,
+  } = useCart()
 
-
-  // Filter products
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
       activeCategory === 'All' ||
@@ -103,102 +164,143 @@ function Shop() {
   })
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#171717]">
+    <div className="min-h-screen overflow-x-hidden bg-[#FAF3EF] text-[#593F40]">
 
-      {/* NAVBAR */}
       <Navbar />
 
-      <main className="px-5 md:px-14">
+      <main>
 
-        {/* PAGE INTRODUCTION */}
-        <section className="relative mb-10 mt-10 md:mt-12">
+        {/* HERO SECTION */}
+        <section className="mx-auto max-w-[1800px] px-5 pb-12 pt-12 sm:px-8 md:px-12 md:pb-16 md:pt-20 lg:px-16">
 
-          <p className="mb-6 text-[10px] tracking-[0.35em] text-[#667C70]">
-            THE PAWBERRY COLLECTION / 001
+          <p className="mb-5 text-[12px] uppercase tracking-[0.3em] text-[#A88BAA] lg:text-[12px]">
+            THE PAWBERRY COLLECTION
           </p>
 
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="grid items-end gap-7 md:grid-cols-2 md:gap-10">
 
-            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-[-0.06em] md:text-7xl lg:text-[76px]">
+            <h1 className="text-4xl font-medium leading-[1.05] tracking-[-0.05em] sm:text-6xl md:text-6xl lg:text-[80px]">
               Little things,
               <br />
-              big <span className="text-[#E9A6A5]">happiness.</span>
+              <span className="font-serif italic text-[#D99B98]">
+                big happiness.
+              </span>
             </h1>
 
-            <p className="mb-2 text-right text-[10px] leading-5 tracking-[0.2em] text-[#667C70]">
-              MADE FOR CATS.
-              <br />
-              CHOSEN WITH LOVE.
+            <div className="flex flex-col gap-4 md:items-end md:pb-2">
+
+              <p className="max-w-md font-serif text-base italic leading-relaxed text-[#795D5D] sm:text-xl md:text-right">
+                Thoughtfully chosen essentials for the little companions who make life sweeter.
+              </p>
+
+              <p className="text-[12px] uppercase tracking-[0.25em] text-[#A88BAA] md:text-right">
+                MADE FOR CATS. CHOSEN WITH LOVE.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div className="mt-9 flex items-center justify-between border-y border-[#E9D2CE] py-4 sm:mt-12">
+
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#263F35] sm:text-[10px] sm:tracking-[0.25em]">
+              EVERYDAY JOYS FOR EVERY PAW
+            </p>
+
+            <p className="text-[8px] uppercase tracking-[0.2em] text-[#263F35] sm:text-[10px] sm:tracking-[0.25em]">
+              EST. WITH LOVE
             </p>
 
           </div>
 
-          <p className="mt-5 font-serif text-base italic text-[#6F6A65] md:text-lg">
-            Thoughtfully chosen essentials for your little companions.
-          </p>
-
         </section>
 
 
-        {/* CAT COLLECTION BANNER */}
-        <section className="relative my-10 h-[220px] overflow-hidden rounded-[22px] bg-[#263F35] md:h-[250px]">
+        
+    {/* FEATURE BANNER */}
+    <section className="mx-auto max-w-[1800px] px-4 sm:px-8 md:px-12 lg:px-16">
 
-          <div className="grid h-full grid-cols-2">
+    <div className="relative isolate min-h-[430px] overflow-hidden rounded-[22px] bg-gradient-to-r from-[#F8EAE6] via-[#F3E3DC] to-[#E9D9CC] sm:min-h-[500px] md:rounded-[28px] md:min-h-[560px]">
 
-            {/* BANNER TEXT */}
-            <div className="relative z-10 flex flex-col justify-center px-5 md:px-10">
+        {/* CAT IMAGE */}
+        <img
+        src="/products/Cat-landscape.png"
+        alt="Cat relaxing at home"
+        className="absolute inset-0 h-full w-full object-cover object-center scale-x-[-1]"
+        />
 
-              <p className="mb-3 text-[9px] tracking-[0.35em] text-[#E9CDBB] md:text-[10px]">
-                A LITTLE MORE LOVE
-              </p>
+        {/* SOFT GRADIENT OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F8EAE6] via-[#F8EAE6]/95 via-40% to-transparent" />
 
-              <h2 className="font-serif text-3xl leading-tight text-white md:text-4xl lg:text-5xl">
-                Everything they
-                <br />
-                deserve.
-              </h2>
+        {/* EXTRA SOFT BLEND */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F3E3DC]/35 via-transparent to-[#F8EAE6]/10" />
 
-              <p className="mt-3 max-w-sm text-[10px] leading-5 text-white/75 md:text-sm">
-                Discover everyday favourites made for happier paws.
-              </p>
+        {/* DOODLES */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <PiPawPrintFill className="absolute left-[44%] top-[18%] h-10 w-10 rotate-12 text-[#95666A]/20" />
+        <span className="absolute left-[36%] top-[65%] text-3xl text-[#95666A]/30">♡</span>
+        <span className="absolute left-[48%] top-[75%] text-2xl text-[#95666A]/30">✧</span>
+        <span className="absolute left-[12%] top-[15%] text-2xl text-[#95666A]/20">✳</span>
+        </div>
 
-            </div>
+        {/* CONTENT */}
+        <div className="relative z-10 flex min-h-[430px] max-w-[650px] flex-col justify-center px-7 py-14 sm:min-h-[500px] sm:px-12 md:min-h-[560px] md:px-14 lg:px-20">
 
-            {/* CAT IMAGE */}
-            <div className="relative h-full">
+        <p className="mb-6 text-[9px] uppercase tracking-[0.3em] text-[#795D5D] sm:text-[10px]">
+            A LITTLE MORE LOVE
+        </p>
 
-              <img
-                src="/products/cat-banner.png"
-                alt="Beautiful cat relaxing at home"
-                className="h-full w-full object-cover object-center"
-              />
+        <h2 className="font-serif text-5xl leading-[1.08] tracking-tight text-[#68494B] sm:text-6xl lg:text-7xl">
+            Everything they
+            <br />
+            <span className="italic">deserve.</span>
+        </h2>
 
-              <div className="absolute inset-0 bg-gradient-to-r from-[#263F35] via-[#263F35]/20 to-transparent" />
+        <p className="mt-6 max-w-sm text-xs leading-6 text-[#795D5D] sm:text-sm">
+            Discover everyday favourites made for happier paws, softer naps and playful little moments.
+        </p>
 
-            </div>
+        <a
+            href="#products"
+            className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#795D5D] pb-2 text-[9px] uppercase tracking-[0.2em] text-[#68494B] transition-all duration-300 hover:gap-5 sm:text-[10px]"
+        >
+            EXPLORE COLLECTION →
+        </a>
 
-          </div>
+        </div>
 
-        </section>
+    </div>
+
+    </section>
+
 
 
         {/* PRODUCT COLLECTION */}
-        <section id="products" className="pb-20 pt-1">
+        <section
+          id="products"
+          className="mx-auto max-w-[1800px] px-5 pb-16 pt-16 sm:px-8 md:px-12 md:pb-24 md:pt-24 lg:px-16"
+        >
 
-          {/* COLLECTION HEADING */}
-          <div className="mb-7 flex items-end justify-between">
+          {/* HEADING */}
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mb-10">
 
             <div>
-              <p className="mb-2 text-[9px] tracking-[0.3em] text-[#829387]">
-                EXPLORE OUR COLLECTION
+
+              <p className="mb-3 text-[9px] uppercase tracking-[0.3em] text-[#A88BAA]">
+                FIND THEIR FAVOURITES
               </p>
 
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-                Shop all essentials
+              <h2 className="font-serif text-3xl text-[#593F40] sm:text-4xl md:text-5xl">
+                Shop all essentials<span className="text-[#F0A18F]">.</span>
               </h2>
+
+              <p className="mt-3 max-w-md text-xs leading-5 text-[#795D5D] sm:text-sm">
+                Little comforts, playful discoveries and everyday must-haves.
+              </p>
+
             </div>
 
-            <p className="text-[10px] tracking-[0.15em] text-[#667C70]">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-[#263F35]">
               {filteredProducts.length} PRODUCTS
             </p>
 
@@ -206,33 +308,31 @@ function Shop() {
 
 
           {/* CATEGORY FILTERS */}
-          <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+          <div className="mb-7 flex gap-2 overflow-x-auto pb-3">
 
             {categories.map((category) => (
-
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`shrink-0 rounded-full border px-5 py-3 text-[10px] transition-all duration-300 hover:-translate-y-0.5 ${
+                className={`shrink-0 rounded-full border px-5 py-3 text-[9px] uppercase tracking-[0.12em] transition-all duration-300 sm:px-6 sm:text-[10px] ${
                   activeCategory === category
-                    ? 'border-[#263F35] bg-[#263F35] text-white shadow-md'
-                    : 'border-gray-200 bg-white text-[#333] hover:border-[#263F35] hover:text-[#263F35]'
+                    ? 'border-[#263F35] bg-[#263F35] text-white'
+                    : 'border-[#E9D2CE] bg-white/60 text-[#795D5D] hover:border-[#263F35] hover:bg-[#E9D2CE]'
                 }`}
               >
                 {category}
               </button>
-
             ))}
 
           </div>
 
 
-          {/* SEARCH + CART */}
-          <div className="mb-8 flex items-center gap-3">
+          {/* SEARCH AND CART */}
+          <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-            <div className="flex flex-1 items-center rounded-full border border-gray-200 bg-white px-5 py-4 transition-all duration-300 focus-within:border-[#263F35]">
+            <div className="flex w-full items-center gap-3 rounded-full border border-[#E9D2CE] bg-white/70 px-5 py-4 transition-colors focus-within:border-[#263F35] sm:max-w-md">
 
-              <span className="mr-3 text-sm text-gray-400">
+              <span className="text-lg text-[#A88BAA]">
                 ⌕
               </span>
 
@@ -241,14 +341,23 @@ function Shop() {
                 placeholder="Search your favourites..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-transparent text-xs outline-none placeholder:text-gray-400"
+                className="w-full bg-transparent text-xs text-[#593F40] outline-none placeholder:text-[#B7A3A0]"
               />
 
             </div>
 
-            <div className="whitespace-nowrap rounded-full bg-[#263F35] px-5 py-4 text-[10px] tracking-wider text-white">
-              CART ({cartCount})
-            </div>
+            <Link
+              to="/cart"
+              className="flex items-center justify-between gap-3 self-start text-[9px] uppercase tracking-[0.15em] text-[#795D5D] transition-colors hover:text-[#263F35] sm:self-auto"
+            >
+              VIEW BAG
+
+              <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-[#263F35] px-2 text-white">
+                {cartCount}
+              </span>
+
+              →
+            </Link>
 
           </div>
 
@@ -256,59 +365,51 @@ function Shop() {
           {/* PRODUCT GRID */}
           {filteredProducts.length > 0 ? (
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-10 min-[480px]:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
 
               {filteredProducts.map((product) => (
 
-                <div
-                  key={product.id}
-                  className="group overflow-hidden rounded-[20px]"
-                >
+                <div key={product.id} className="group min-w-0">
 
                   {/* PRODUCT IMAGE */}
                   <div
-                    className="relative h-[320px] overflow-hidden rounded-[20px] sm:h-[300px] lg:h-[340px]"
+                    className="relative aspect-[4/4.5] overflow-hidden rounded-[20px] sm:rounded-[24px]"
                     style={{ backgroundColor: product.color }}
                   >
 
                     <img
                       src={product.image}
                       alt={product.name}
+                      loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
                     {product.tag && (
-
-                      <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-2 text-[9px] font-semibold tracking-wider text-[#171717]">
+                      <span className="absolute left-3 top-3 rounded-full bg-[#FAF3EF] px-3 py-2 text-[7px] font-medium uppercase tracking-[0.15em] text-[#263F35] sm:left-5 sm:top-5 sm:px-4 sm:text-[8px]">
                         {product.tag}
                       </span>
-
                     )}
 
-
-                    {/* ADD / QUANTITY SELECTOR */}
+                    {/* QUANTITY CONTROLS */}
                     {cartItems[product.id] ? (
 
-                      <div className="absolute bottom-4 right-4 flex h-11 items-center gap-4 rounded-full bg-[#263F35] px-4 text-white shadow-lg">
+                      <div className="absolute bottom-3 right-3 flex h-10 items-center gap-4 rounded-full bg-[#263F35] px-4 text-white shadow-lg sm:bottom-5 sm:right-5 sm:h-12 sm:gap-5">
 
-                        {/* DECREASE QUANTITY */}
                         <button
                           onClick={() => removeFromCart(product.id)}
-                          className="text-xl transition-transform duration-200 hover:scale-125"
+                          className="text-xl transition-transform hover:scale-125"
                           aria-label={`Decrease ${product.name} quantity`}
                         >
                           −
                         </button>
 
-                        {/* QUANTITY */}
-                        <span className="min-w-3 text-sm font-semibold tabular-nums">
+                        <span className="min-w-3 text-sm font-medium tabular-nums">
                           {cartItems[product.id]}
                         </span>
 
-                        {/* INCREASE QUANTITY */}
                         <button
                           onClick={() => addToCart(product.id)}
-                          className="text-xl transition-transform duration-200 hover:scale-125"
+                          className="text-xl transition-transform hover:scale-125"
                           aria-label={`Increase ${product.name} quantity`}
                         >
                           +
@@ -320,7 +421,7 @@ function Shop() {
 
                       <button
                         onClick={() => addToCart(product.id)}
-                        className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-[#263F35] shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#263F35] hover:text-white"
+                        className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF3EF] text-xl text-[#263F35] shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#263F35] hover:text-white sm:bottom-5 sm:right-5 sm:h-12 sm:w-12"
                         aria-label={`Add ${product.name} to cart`}
                       >
                         +
@@ -332,25 +433,25 @@ function Shop() {
 
 
                   {/* PRODUCT DETAILS */}
-                  <div className="flex items-start justify-between gap-3 px-1 pt-5">
+                  <div className="flex items-start justify-between gap-2 px-1 pt-4 sm:gap-4 sm:pt-5">
 
-                    <div>
+                    <div className="min-w-0">
 
-                      <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-[#829387]">
+                      <p className="mb-2 text-[8px] uppercase tracking-[0.18em] text-[#A88BAA] sm:text-[9px] sm:tracking-[0.2em]">
                         {product.category}
                       </p>
 
-                      <h3 className="text-base font-semibold text-[#263F35]">
+                      <h3 className="font-serif text-lg text-[#593F40] transition-colors group-hover:text-[#263F35] sm:text-xl">
                         {product.name}
                       </h3>
 
-                      <p className="mt-2 text-xs text-gray-500">
+                      <p className="mt-2 text-[10px] leading-5 text-[#8C7773] sm:text-xs">
                         {product.description}
                       </p>
 
                     </div>
 
-                    <p className="pt-5 text-sm font-semibold">
+                    <p className="shrink-0 pt-5 text-xs font-medium text-[#593F40] sm:text-sm">
                       ₹{product.price.toLocaleString('en-IN')}
                     </p>
 
@@ -364,13 +465,13 @@ function Shop() {
 
           ) : (
 
-            <div className="rounded-2xl bg-[#F1EDE7] py-20 text-center">
+            <div className="rounded-[24px] bg-[#F0E4DF] px-5 py-20 text-center">
 
-              <p className="font-serif text-2xl text-[#263F35]">
+              <p className="font-serif text-2xl text-[#593F40] sm:text-3xl">
                 No favourites found.
               </p>
 
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-xs text-[#795D5D] sm:text-sm">
                 Try another search or category.
               </p>
 
@@ -379,7 +480,7 @@ function Shop() {
                   setSearchTerm('')
                   setActiveCategory('All')
                 }}
-                className="mt-6 rounded-full bg-[#263F35] px-6 py-3 text-xs text-white transition hover:bg-[#405B4B]"
+                className="mt-7 rounded-full bg-[#263F35] px-7 py-4 text-[9px] uppercase tracking-[0.15em] text-white transition hover:bg-[#1B3028]"
               >
                 VIEW ALL PRODUCTS
               </button>
@@ -390,25 +491,64 @@ function Shop() {
 
         </section>
 
+
+        {/* CLOSING BANNER WITH DOODLES */}
+        <section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 md:px-12 md:pb-24 lg:px-16">
+
+          <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F0E4DF] px-5 py-12 text-center sm:rounded-[28px] sm:px-10 sm:py-16 md:py-20">
+
+            <DoodlePattern variant="blush" />
+
+            <div className="relative z-10">
+
+              <p className="mb-4 text-[8px] uppercase tracking-[0.25em] text-[#263F35] sm:text-[9px] sm:tracking-[0.3em]">
+                A HAPPY CAT MAKES A HAPPY HOME
+              </p>
+
+              <h2 className="font-serif text-3xl leading-tight text-[#593F40] sm:text-4xl md:text-5xl lg:text-6xl">
+                Made with love,
+                <br />
+                for every little paw.
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-[#795D5D] sm:text-sm">
+                Because they deserve the softest beds, the happiest playtimes and all the little things that make life special.
+              </p>
+
+              <Link
+                to="/about"
+                className="mt-8 inline-flex items-center gap-3 border-b border-[#263F35] pb-2 text-[9px] uppercase tracking-[0.16em] text-[#263F35] transition-all hover:gap-5 sm:text-[10px]"
+              >
+                GET TO KNOW PAWBERRY →
+              </Link>
+
+            </div>
+
+          </div>
+
+        </section>
+
       </main>
 
 
       {/* FOOTER */}
-      <footer className="border-t border-gray-200 px-5 py-8 md:px-14">
+      <footer className="border-t border-[#E9D2CE] px-5 py-8 sm:px-8 md:px-12 lg:px-16">
 
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mx-auto flex max-w-[1800px] flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
           <div>
-            <p className="text-sm font-bold tracking-[0.2em]">
-              PAWBERRY
+
+            <p className="font-serif text-2xl italic text-[#263F35]">
+              Pawberry
             </p>
 
-            <p className="mt-1 text-[9px] tracking-[0.2em] text-gray-400">
+            <p className="mt-1 text-[8px] uppercase tracking-[0.25em] text-[#A88BAA]">
               CAT COLLECTION
             </p>
+
           </div>
 
-          <p className="text-[10px] tracking-wider text-gray-400">
+          <p className="text-[8px] uppercase tracking-[0.18em] text-[#9B8580] sm:text-[9px]">
             MADE WITH LOVE FOR EVERY PAW.
           </p>
 

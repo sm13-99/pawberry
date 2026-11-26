@@ -10,6 +10,8 @@ function Navbar() {
   const isHome = location.pathname === '/'
   const isShop = location.pathname === '/shop'
   const { cartCount } = useCart()
+  const isAbout = location.pathname === '/about'
+  const isBrand = location.pathname === '/brand'
 
   const navStyle = (active) =>
     `inline-block transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
@@ -43,7 +45,8 @@ function Navbar() {
         <Link to="/" className={navStyle(isHome)}>HOME</Link>
         <Link to="/shop" className={navStyle(isShop)}>SHOP</Link>
         <Link to="/playground" className={navStyle(false)}>PLAYGROUND</Link>
-        <Link to="/about" className={navStyle(false)}>ABOUT</Link>
+        <Link to="/about" className={navStyle(isAbout)}>ABOUT</Link>
+        <Link to="/brand" className={navStyle(isBrand)}>BRAND</Link>
 
       </nav>
 
@@ -158,9 +161,11 @@ function Navbar() {
             PLAYGROUND
           </Link>
 
-          <Link to="/about" onClick={closeMenu} className={mobileNavStyle(false)}>
+          <Link to="/about" onClick={closeMenu} className={mobileNavStyle(isAbout)}>
             ABOUT
           </Link>
+
+          <Link to="/brand" onClick={closeMenu} className={mobileNavStyle(isBrand)}> BRAND </Link>
 
           <div className="mt-3 flex items-center gap-2 border-t border-gray-200 pt-4 text-[11px] font-semibold tracking-widest text-gray-500">
             <span className="text-green-500">●</span>

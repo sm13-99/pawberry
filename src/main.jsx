@@ -7,6 +7,8 @@ import App from './App.jsx'
 import Shop from './pages/Shop.jsx'
 import Cart from './pages/Cart.jsx'
 import Playground from './pages/Playground'
+import About from './pages/About'
+import BrandPage from './pages/BrandPage'
 
 import { CartProvider } from './context/CartContext'
 import './index.css'
@@ -20,6 +22,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/shop" element={<Shop />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/playground" element={<Playground />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/brand" element={<BrandPage />} />
         </Routes>
       </CartProvider>
     </BrowserRouter>
