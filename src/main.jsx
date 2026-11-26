@@ -5,15 +5,23 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import App from './App.jsx'
 import Shop from './pages/Shop.jsx'
+import Cart from './pages/Cart.jsx'
+import Playground from './pages/Playground'
+
+import { CartProvider } from './context/CartContext'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/shop" element={<Shop />} />
-      </Routes>
+      <CartProvider>
+        <Routes>
+          <Route path="/" element={<App />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/playground" element={<Playground />} />
+        </Routes>
+      </CartProvider>
     </BrowserRouter>
   </React.StrictMode>
 )

@@ -1,31 +1,13 @@
+import { Link } from 'react-router-dom'
+import Navbar from './components/Navbar'
+
 
 function App() {
   return (
     <div className="h-screen w-full overflow-hidden bg-[#FAF9F7] text-[#171717]">
 
-      {/* HEADER */}
-      <header className="relative z-30 flex h-[100px] items-center justify-between px-8 md:px-14">
-
-        <div className="text-[16px] leading-[1.5] tracking-[0.16em]">
-          <p className="font-bold">PAWBERRY</p>
-          <p className="text-gray-400 text-[12px]">CAT COLLECTION</p>
-        </div>
-
-        <nav className="absolute left-1/2 top-4 hidden -translate-x-1/2 items-center gap-14 rounded-full border border-gray-200 bg-white/80 px-16 py-6 text-[16px] tracking-[0.2em] md:flex">
-          <a href="#" className="font-bold">HOME</a>
-          <a href="#shop">SHOP</a>
-          <a href="#stories">PLAYGROUND</a>
-          <a href="#about">ABOUT</a>
-        </nav>
-
-        <div className="flex items-center gap-3 text-[14px] font-semibold tracking-wider">
-          <span className="text-green-500 text-base">●</span>
-          <div>
-            <p>ONLINE</p>
-            <p>24/7 LOVE</p>
-          </div>
-        </div>
-      </header>
+{/* COMMON NAVBAR */}
+<Navbar />
 
       {/* HERO */}
       <main className="relative h-[calc(100vh-100px)] w-full">
@@ -63,13 +45,13 @@ function App() {
           {/* BUTTONS */}
           <div className="mt-9 flex items-center gap-7">
 
-            <a
-              href="#shop"
+            <Link
+              to="/shop"
               className="flex items-center gap-7 rounded-full bg-black px-9 py-5 text-[14px] tracking-[0.17em] text-white transition hover:bg-[#263F35]"
             >
               EXPLORE PAWBERRY
               <span className="text-xl">→</span>
-            </a>
+            </Link>
 
             <button className="flex items-center gap-4 text-[14px] font-semibold tracking-[0.13em]">
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black">
