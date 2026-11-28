@@ -10,13 +10,17 @@ import Playground from './pages/Playground'
 import About from './pages/About'
 import BrandPage from './pages/BrandPage'
 
+import Footer from './components/Footer'
+import PageLoader from './components/PageLoader'
 import { CartProvider } from './context/CartContext'
+
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <CartProvider>
+
         <Routes>
           <Route path="/" element={<App />} />
           <Route path="/shop" element={<Shop />} />
@@ -25,6 +29,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/about" element={<About />} />
           <Route path="/brand" element={<BrandPage />} />
         </Routes>
+
+        {/* Pawberry Loading Animation */}
+        <PageLoader />
+
+        {/* Shared Footer */}
+        <Footer />
+
       </CartProvider>
     </BrowserRouter>
   </React.StrictMode>

@@ -246,7 +246,7 @@ function Shop() {
         {/* CONTENT */}
         <div className="relative z-10 flex min-h-[430px] max-w-[650px] flex-col justify-center px-7 py-14 sm:min-h-[500px] sm:px-12 md:min-h-[560px] md:px-14 lg:px-20">
 
-        <p className="mb-6 text-[9px] uppercase tracking-[0.3em] text-[#795D5D] sm:text-[10px]">
+        <p className="mb-6 text-[12px] uppercase tracking-[0.3em] text-[#795D5D] sm:text-[12px]">
             A LITTLE MORE LOVE
         </p>
 
@@ -256,13 +256,13 @@ function Shop() {
             <span className="italic">deserve.</span>
         </h2>
 
-        <p className="mt-6 max-w-sm text-xs leading-6 text-[#795D5D] sm:text-sm">
+        <p className="mt-6 max-w-sm text-lg leading-6 text-[#795D5D] md:text-md">
             Discover everyday favourites made for happier paws, softer naps and playful little moments.
         </p>
 
         <a
             href="#products"
-            className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#795D5D] pb-2 text-[9px] uppercase tracking-[0.2em] text-[#68494B] transition-all duration-300 hover:gap-5 sm:text-[10px]"
+            className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#795D5D] pb-2 text-[12px] uppercase tracking-[0.2em] text-[#68494B] transition-all duration-300 hover:gap-5 sm:text-[12px]"
         >
             EXPLORE COLLECTION →
         </a>
@@ -286,7 +286,7 @@ function Shop() {
 
             <div>
 
-              <p className="mb-3 text-[9px] uppercase tracking-[0.3em] text-[#A88BAA]">
+              <p className="mb-3 text-[12px] uppercase tracking-[0.3em] text-[#A88BAA]">
                 FIND THEIR FAVOURITES
               </p>
 
@@ -300,7 +300,7 @@ function Shop() {
 
             </div>
 
-            <p className="text-[9px] uppercase tracking-[0.2em] text-[#263F35]">
+            <p className="text-[12px] uppercase tracking-[0.2em] text-[#263F35]">
               {filteredProducts.length} PRODUCTS
             </p>
 
@@ -492,69 +492,57 @@ function Shop() {
         </section>
 
 
-        {/* CLOSING BANNER WITH DOODLES */}
-        <section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 md:px-12 md:pb-24 lg:px-16">
+        
+{/* CLOSING BANNER WITH GIF BACKGROUND */}
+<section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 md:px-12 md:pb-24 lg:px-16">
 
-          <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F0E4DF] px-5 py-12 text-center sm:rounded-[28px] sm:px-10 sm:py-16 md:py-20">
+  <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F0E4DF] px-5 py-12 text-center sm:rounded-[28px] sm:px-10 sm:py-16 md:py-20">
 
-            <DoodlePattern variant="blush" />
+    {/* GIF Background */}
+    <img
+      src="/products/floating.gif"
+      alt=""
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 h-full w-full object-cover"
+    />
 
-            <div className="relative z-10">
+    {/* Soft overlay for text readability */}
+    <div className="absolute inset-0 -z-10 bg-[#F0E4DF]/60" />
 
-              <p className="mb-4 text-[8px] uppercase tracking-[0.25em] text-[#263F35] sm:text-[9px] sm:tracking-[0.3em]">
-                A HAPPY CAT MAKES A HAPPY HOME
-              </p>
+    <div className="relative z-10">
 
-              <h2 className="font-serif text-3xl leading-tight text-[#593F40] sm:text-4xl md:text-5xl lg:text-6xl">
-                Made with love,
-                <br />
-                for every little paw.
-              </h2>
+      <p className="mb-4 text-[8px] uppercase tracking-[0.25em] text-[#263F35] sm:text-[9px] sm:tracking-[0.3em]">
+        A HAPPY CAT MAKES A HAPPY HOME
+      </p>
 
-              <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-[#795D5D] sm:text-sm">
-                Because they deserve the softest beds, the happiest playtimes and all the little things that make life special.
-              </p>
+      <h2 className="font-serif text-3xl leading-tight text-[#593F40] sm:text-4xl md:text-5xl lg:text-6xl">
+        Made with love,
+        <br />
+        for every little paw.
+      </h2>
 
-              <Link
-                to="/about"
-                className="mt-8 inline-flex items-center gap-3 border-b border-[#263F35] pb-2 text-[9px] uppercase tracking-[0.16em] text-[#263F35] transition-all hover:gap-5 sm:text-[10px]"
-              >
-                GET TO KNOW PAWBERRY →
-              </Link>
+      <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-[#795D5D] sm:text-sm">
+        Because they deserve the softest beds, the happiest playtimes and all the little things that make life special.
+      </p>
 
-            </div>
+      <Link
+        to="/about"
+        className="mt-8 inline-flex items-center gap-3 border-b border-[#263F35] pb-2 text-[9px] uppercase tracking-[0.16em] text-[#263F35] transition-all hover:gap-5 sm:text-[10px]"
+      >
+        GET TO KNOW PAWBERRY →
+      </Link>
 
-          </div>
+    </div>
 
-        </section>
+  </div>
+
+</section>
+
 
       </main>
 
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#E9D2CE] px-5 py-8 sm:px-8 md:px-12 lg:px-16">
 
-        <div className="mx-auto flex max-w-[1800px] flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
-          <div>
-
-            <p className="font-serif text-2xl italic text-[#263F35]">
-              Pawberry
-            </p>
-
-            <p className="mt-1 text-[8px] uppercase tracking-[0.25em] text-[#A88BAA]">
-              CAT COLLECTION
-            </p>
-
-          </div>
-
-          <p className="text-[8px] uppercase tracking-[0.18em] text-[#9B8580] sm:text-[9px]">
-            MADE WITH LOVE FOR EVERY PAW.
-          </p>
-
-        </div>
-
-      </footer>
 
     </div>
   )

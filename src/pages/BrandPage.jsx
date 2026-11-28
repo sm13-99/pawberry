@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar'
 import { Link } from 'react-router-dom'
 import { PiPawPrintFill } from 'react-icons/pi'
+import Footer from '../components/Footer'
 
 // Pawberry image collection
 const brandImages = {
@@ -459,49 +460,7 @@ function BrandPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#80585E] text-[#FAF3EF] px-7 md:px-14 pt-16 pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-14">
-          <div className="col-span-2 md:col-span-1">
-            <h2 className="font-serif text-4xl">Pawberry</h2>
-            <p className="text-[12px] tracking-[0.3em] mt-4">
-              A LITTLE LOVE. A LOT OF PURRS.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-[12px] tracking-[0.3em] mb-6">EXPLORE</p>
-            <div className="flex flex-col gap-3 text-md text-white/75">
-              <Link to="/">Home</Link>
-              <Link to="/shop">Shop</Link>
-              <Link to="/playground">Playground</Link>
-              <Link to="/about">About</Link>
-              <Link to="/brand">Brand</Link>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-[12px] tracking-[0.3em] mb-6">OUR PROMISE</p>
-            <p className="text-sm leading-6 text-white/75 max-w-md">
-              Thoughtfully chosen essentials for happier paws,
-              softer moments and a home full of love.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-[12px] tracking-[0.3em] mb-6">FOLLOW ALONG</p>
-            <div className="flex gap-5 text-3xl">
-              <span>◎</span>
-              <span>♡</span>
-              <span>▶</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white/20 pt-7 flex flex-col md:flex-row justify-between gap-4 text-[12px] tracking-[0.2em] text-white/70">
-          <p>© 2026 PAWBERRY. MADE WITH LOVE.</p>
-          <p>FOR THE LOVE OF CATS.</p>
-        </div>
-      </footer>
+      
     </div>
   )
 }

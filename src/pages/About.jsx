@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar'
 import { Link } from 'react-router-dom'
 import { PiPawPrintFill } from 'react-icons/pi'
+import Footer from '../components/Footer'
 
 function About() {
   const values = [
@@ -288,17 +289,7 @@ function About() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#593F40] text-[#FAF3EF] px-5 sm:px-6 py-10 sm:py-12 text-center">
-
-        <p className="font-['Great_Vibes'] text-5xl sm:text-6xl mb-3">
-          Pawberry
-        </p>
-
-        <p className="text-[9px] sm:text-xs tracking-[2px] sm:tracking-[3px] text-[#E9D2CE]">
-          MADE WITH LOVE FOR LITTLE PAWS
-        </p>
-
-      </footer>
+      
 
     </div>
   )
