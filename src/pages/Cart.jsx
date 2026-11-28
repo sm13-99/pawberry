@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { products } from './Shop'
 
+const MAX_PRODUCT_QUANTITY = 15
+
 function Cart() {
   const { cartItems, addToCart, removeFromCart, cartCount } = useCart()
 
@@ -29,7 +31,7 @@ function Cart() {
 
         {/* PAGE HEADING */}
         <div className="mb-12">
-          <p className="mb-3 text-[10px] tracking-[0.35em] text-[#829387]">
+          <p className="mb-3 text-[12px] tracking-[0.35em] text-[#829387]">
             YOUR PAWBERRY SELECTION
           </p>
 
@@ -37,7 +39,7 @@ function Cart() {
             Your shopping bag.
           </h1>
 
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-base text-gray-500">
             {cartCount} {cartCount === 1 ? 'item' : 'items'} in your bag
           </p>
         </div>
@@ -53,14 +55,14 @@ function Cart() {
               Your bag is waiting.
             </h2>
 
-            <p className="mt-3 max-w-sm text-sm leading-6 text-gray-500">
+            <p className="mt-3 max-w-sm text-base leading-6 text-gray-500">
               Looks like you haven't added anything yet.
               Let's find something special for your furry friend.
             </p>
 
             <Link
               to="/shop"
-              className="mt-8 rounded-full bg-[#263F35] px-8 py-4 text-[10px] tracking-[0.2em] text-white transition hover:bg-[#405B4B]"
+              className="mt-8 rounded-full bg-[#263F35] px-8 py-4 text-xs tracking-[0.2em] text-white transition hover:bg-[#405B4B]"
             >
               EXPLORE COLLECTION
             </Link>
@@ -75,11 +77,11 @@ function Cart() {
             <section>
 
               <div className="mb-5 flex items-center justify-between border-b border-gray-200 pb-4">
-                <h2 className="text-sm font-semibold tracking-wider">
+                <h2 className="text-base font-semibold tracking-wider">
                   YOUR ITEMS
                 </h2>
 
-                <span className="text-xs text-gray-500">
+                <span className="text-md text-gray-500">
                   {cartCount} ITEMS
                 </span>
               </div>
@@ -109,15 +111,15 @@ function Cart() {
                     <div className="flex flex-1 flex-col justify-between py-1">
 
                       <div>
-                        <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-[#829387]">
+                        <p className="mb-2 text-[14px] uppercase tracking-[0.2em] text-[#829387]">
                           {product.category}
                         </p>
 
-                        <h3 className="text-sm font-semibold text-[#263F35] sm:text-base">
+                        <h3 className="text-lg font-semibold text-[#263F35] sm:text-lg">
                           {product.name}
                         </h3>
 
-                        <p className="mt-2 text-xs text-gray-500">
+                        <p className="mt-2 text-lg text-gray-500">
                           ₹{product.price.toLocaleString('en-IN')} each
                         </p>
                       </div>
@@ -129,20 +131,25 @@ function Cart() {
 
                           <button
                             onClick={() => removeFromCart(product.id)}
-                            className="text-lg text-[#263F35]"
-                            aria-label="Decrease quantity"
+                            className="text-xl text-[#263F35] transition hover:scale-125"
+                            aria-label={`Decrease ${product.name} quantity`}
                           >
                             −
                           </button>
 
-                          <span className="min-w-3 text-xs font-semibold">
+                          <span className="min-w-3 text-md font-semibold tabular-nums">
                             {product.quantity}
                           </span>
 
                           <button
                             onClick={() => addToCart(product.id)}
-                            className="text-lg text-[#263F35]"
-                            aria-label="Increase quantity"
+                            disabled={product.quantity >= MAX_PRODUCT_QUANTITY}
+                            className={`text-xl text-[#263F35] transition ${
+                              product.quantity >= MAX_PRODUCT_QUANTITY
+                                ? 'cursor-not-allowed opacity-40'
+                                : 'hover:scale-125'
+                            }`}
+                            aria-label={`Increase ${product.name} quantity`}
                           >
                             +
                           </button>
@@ -150,11 +157,18 @@ function Cart() {
                         </div>
 
                         {/* ITEM TOTAL */}
-                        <p className="text-sm font-semibold text-[#263F35]">
+                        <p className="text-base font-semibold text-[#263F35]">
                           ₹{(product.price * product.quantity).toLocaleString('en-IN')}
                         </p>
 
                       </div>
+
+                      {/* MAXIMUM QUANTITY MESSAGE */}
+                      {product.quantity >= MAX_PRODUCT_QUANTITY && (
+                        <p className="mt-2 text-md font-medium text-[#95666A]">
+                          Maximum limit of 15 reached for this product.
+                        </p>
+                      )}
 
                     </div>
 
@@ -166,13 +180,12 @@ function Cart() {
 
               <Link
                 to="/shop"
-                className="mt-8 inline-flex items-center gap-2 text-xs tracking-wider text-[#263F35] transition hover:gap-4"
+                className="mt-8 inline-flex items-center gap-2 text-sm tracking-wider text-[#263F35] transition hover:gap-4"
               >
                 ← CONTINUE SHOPPING
               </Link>
 
             </section>
-
 
             {/* ORDER SUMMARY */}
             <aside className="h-fit rounded-[22px] bg-[#F1EDE7] p-6 md:p-8">
@@ -183,31 +196,31 @@ function Cart() {
 
               <div className="space-y-4 border-b border-[#D8D1C7] pb-6">
 
-                <div className="flex justify-between text-sm text-gray-600">
+                <div className="flex justify-between text-base text-gray-600">
                   <span>Subtotal</span>
                   <span>₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
 
-                <div className="flex justify-between text-sm text-gray-600">
+                <div className="flex justify-between text-base text-gray-600">
                   <span>Shipping</span>
                   <span>Calculated at checkout</span>
                 </div>
 
               </div>
 
-              <div className="flex justify-between py-6 text-base font-semibold text-[#263F35]">
+              <div className="flex justify-between py-6 text-lg font-semibold text-[#263F35]">
                 <span>Total</span>
                 <span>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
 
-              <button
-                disabled
-                className="w-full cursor-not-allowed rounded-full bg-[#263F35] py-4 text-[10px] tracking-[0.2em] text-white opacity-70"
+              <Link
+                to="/checkout"
+                className="block w-full rounded-full bg-[#263F35] py-4 text-center text-xs tracking-[0.2em] text-white transition hover:bg-[#405B4B]"
               >
-                CHECKOUT COMING SOON
-              </button>
+                PROCEED TO CHECKOUT
+              </Link>
 
-              <p className="mt-4 text-center text-[10px] leading-5 text-gray-500">
+              <p className="mt-4 text-center text-md leading-5 text-gray-500">
                 Your little one's happiness is just a few steps away.
               </p>
 
@@ -218,26 +231,6 @@ function Cart() {
         )}
 
       </main>
-
-      {/* FOOTER */}
-      <footer className="border-t border-gray-200 px-5 py-8 md:px-14">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
-          <div>
-            <p className="text-sm font-bold tracking-[0.2em]">
-              PAWBERRY
-            </p>
-            <p className="mt-1 text-[9px] tracking-[0.2em] text-gray-400">
-              CAT COLLECTION
-            </p>
-          </div>
-
-          <p className="text-[10px] tracking-wider text-gray-400">
-            MADE WITH LOVE FOR EVERY PAW.
-          </p>
-
-        </div>
-      </footer>
 
     </div>
   )

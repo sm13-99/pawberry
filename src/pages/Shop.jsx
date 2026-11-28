@@ -5,6 +5,8 @@ import { PiPawPrintFill } from 'react-icons/pi'
 import Navbar from '../components/Navbar'
 import { useCart } from '../context/CartContext'
 
+const MAX_PRODUCT_QUANTITY = 15
+
 export const products = [
   {
     id: 1,
@@ -215,65 +217,61 @@ function Shop() {
 
         </section>
 
+        {/* FEATURE BANNER */}
+        <section className="mx-auto max-w-[1800px] px-4 sm:px-8 md:px-12 lg:px-16">
 
-        
-    {/* FEATURE BANNER */}
-    <section className="mx-auto max-w-[1800px] px-4 sm:px-8 md:px-12 lg:px-16">
+          <div className="relative isolate min-h-[430px] overflow-hidden rounded-[22px] bg-gradient-to-r from-[#F8EAE6] via-[#F3E3DC] to-[#E9D9CC] sm:min-h-[500px] md:rounded-[28px] md:min-h-[560px]">
 
-    <div className="relative isolate min-h-[430px] overflow-hidden rounded-[22px] bg-gradient-to-r from-[#F8EAE6] via-[#F3E3DC] to-[#E9D9CC] sm:min-h-[500px] md:rounded-[28px] md:min-h-[560px]">
+            {/* CAT IMAGE */}
+            <img
+              src="/products/Cat-landscape.png"
+              alt="Cat relaxing at home"
+              className="absolute inset-0 h-full w-full object-cover object-center scale-x-[-1]"
+            />
 
-        {/* CAT IMAGE */}
-        <img
-        src="/products/Cat-landscape.png"
-        alt="Cat relaxing at home"
-        className="absolute inset-0 h-full w-full object-cover object-center scale-x-[-1]"
-        />
+            {/* SOFT GRADIENT OVERLAY */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#F8EAE6] via-[#F8EAE6]/95 via-40% to-transparent" />
 
-        {/* SOFT GRADIENT OVERLAY */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F8EAE6] via-[#F8EAE6]/95 via-40% to-transparent" />
+            {/* EXTRA SOFT BLEND */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F3E3DC]/35 via-transparent to-[#F8EAE6]/10" />
 
-        {/* EXTRA SOFT BLEND */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#F3E3DC]/35 via-transparent to-[#F8EAE6]/10" />
+            {/* DOODLES */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <PiPawPrintFill className="absolute left-[44%] top-[18%] h-10 w-10 rotate-12 text-[#95666A]/20" />
+              <span className="absolute left-[36%] top-[65%] text-3xl text-[#95666A]/30">♡</span>
+              <span className="absolute left-[48%] top-[75%] text-2xl text-[#95666A]/30">✧</span>
+              <span className="absolute left-[12%] top-[15%] text-2xl text-[#95666A]/20">✳</span>
+            </div>
 
-        {/* DOODLES */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <PiPawPrintFill className="absolute left-[44%] top-[18%] h-10 w-10 rotate-12 text-[#95666A]/20" />
-        <span className="absolute left-[36%] top-[65%] text-3xl text-[#95666A]/30">♡</span>
-        <span className="absolute left-[48%] top-[75%] text-2xl text-[#95666A]/30">✧</span>
-        <span className="absolute left-[12%] top-[15%] text-2xl text-[#95666A]/20">✳</span>
-        </div>
+            {/* CONTENT */}
+            <div className="relative z-10 flex min-h-[430px] max-w-[650px] flex-col justify-center px-7 py-14 sm:min-h-[500px] sm:px-12 md:min-h-[560px] md:px-14 lg:px-20">
 
-        {/* CONTENT */}
-        <div className="relative z-10 flex min-h-[430px] max-w-[650px] flex-col justify-center px-7 py-14 sm:min-h-[500px] sm:px-12 md:min-h-[560px] md:px-14 lg:px-20">
+              <p className="mb-6 text-[12px] uppercase tracking-[0.3em] text-[#795D5D] sm:text-[12px]">
+                A LITTLE MORE LOVE
+              </p>
 
-        <p className="mb-6 text-[12px] uppercase tracking-[0.3em] text-[#795D5D] sm:text-[12px]">
-            A LITTLE MORE LOVE
-        </p>
+              <h2 className="font-serif text-5xl leading-[1.08] tracking-tight text-[#68494B] sm:text-6xl lg:text-7xl">
+                Everything they
+                <br />
+                <span className="italic">deserve.</span>
+              </h2>
 
-        <h2 className="font-serif text-5xl leading-[1.08] tracking-tight text-[#68494B] sm:text-6xl lg:text-7xl">
-            Everything they
-            <br />
-            <span className="italic">deserve.</span>
-        </h2>
+              <p className="mt-6 max-w-sm text-lg leading-6 text-[#795D5D] md:text-md">
+                Discover everyday favourites made for happier paws, softer naps and playful little moments.
+              </p>
 
-        <p className="mt-6 max-w-sm text-lg leading-6 text-[#795D5D] md:text-md">
-            Discover everyday favourites made for happier paws, softer naps and playful little moments.
-        </p>
+              <a
+                href="#products"
+                className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#795D5D] pb-2 text-[12px] uppercase tracking-[0.2em] text-[#68494B] transition-all duration-300 hover:gap-5 sm:text-[12px]"
+              >
+                EXPLORE COLLECTION →
+              </a>
 
-        <a
-            href="#products"
-            className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#795D5D] pb-2 text-[12px] uppercase tracking-[0.2em] text-[#68494B] transition-all duration-300 hover:gap-5 sm:text-[12px]"
-        >
-            EXPLORE COLLECTION →
-        </a>
+            </div>
 
-        </div>
+          </div>
 
-    </div>
-
-    </section>
-
-
+        </section>
 
         {/* PRODUCT COLLECTION */}
         <section
@@ -306,7 +304,6 @@ function Shop() {
 
           </div>
 
-
           {/* CATEGORY FILTERS */}
           <div className="mb-7 flex gap-2 overflow-x-auto pb-3">
 
@@ -325,7 +322,6 @@ function Shop() {
             ))}
 
           </div>
-
 
           {/* SEARCH AND CART */}
           <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -361,7 +357,6 @@ function Shop() {
 
           </div>
 
-
           {/* PRODUCT GRID */}
           {filteredProducts.length > 0 ? (
 
@@ -393,29 +388,46 @@ function Shop() {
                     {/* QUANTITY CONTROLS */}
                     {cartItems[product.id] ? (
 
-                      <div className="absolute bottom-3 right-3 flex h-10 items-center gap-4 rounded-full bg-[#263F35] px-4 text-white shadow-lg sm:bottom-5 sm:right-5 sm:h-12 sm:gap-5">
+                      <>
+                        <div className="absolute bottom-3 right-3 flex h-10 items-center gap-4 rounded-full bg-[#263F35] px-4 text-white shadow-lg sm:bottom-5 sm:right-5 sm:h-12 sm:gap-5">
 
-                        <button
-                          onClick={() => removeFromCart(product.id)}
-                          className="text-xl transition-transform hover:scale-125"
-                          aria-label={`Decrease ${product.name} quantity`}
-                        >
-                          −
-                        </button>
+                          <button
+                            onClick={() => removeFromCart(product.id)}
+                            className="text-xl transition-transform hover:scale-125"
+                            aria-label={`Decrease ${product.name} quantity`}
+                          >
+                            −
+                          </button>
 
-                        <span className="min-w-3 text-sm font-medium tabular-nums">
-                          {cartItems[product.id]}
-                        </span>
+                          <span className="min-w-3 text-sm font-medium tabular-nums">
+                            {cartItems[product.id]}
+                          </span>
 
-                        <button
-                          onClick={() => addToCart(product.id)}
-                          className="text-xl transition-transform hover:scale-125"
-                          aria-label={`Increase ${product.name} quantity`}
-                        >
-                          +
-                        </button>
+                          <button
+                            onClick={() => {
+                              if (cartItems[product.id] < MAX_PRODUCT_QUANTITY) {
+                                addToCart(product.id)
+                              }
+                            }}
+                            disabled={cartItems[product.id] >= MAX_PRODUCT_QUANTITY}
+                            className={`text-xl transition-transform ${
+                              cartItems[product.id] >= MAX_PRODUCT_QUANTITY
+                                ? 'cursor-not-allowed opacity-40'
+                                : 'hover:scale-125'
+                            }`}
+                            aria-label={`Increase ${product.name} quantity`}
+                          >
+                            +
+                          </button>
 
-                      </div>
+                        </div>
+
+                        {cartItems[product.id] >= MAX_PRODUCT_QUANTITY && (
+                          <span className="absolute bottom-[60px] right-3 rounded-full bg-[#FAF3EF] px-3 py-2 text-[9px] font-medium text-[#80585E] shadow-sm sm:bottom-[75px] sm:right-5">
+                            Maximum limit reached
+                          </span>
+                        )}
+                      </>
 
                     ) : (
 
@@ -430,7 +442,6 @@ function Shop() {
                     )}
 
                   </div>
-
 
                   {/* PRODUCT DETAILS */}
                   <div className="flex items-start justify-between gap-2 px-1 pt-4 sm:gap-4 sm:pt-5">
@@ -491,58 +502,52 @@ function Shop() {
 
         </section>
 
+        {/* CLOSING BANNER WITH GIF BACKGROUND */}
+        <section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 md:px-12 md:pb-24 lg:px-16">
 
-        
-{/* CLOSING BANNER WITH GIF BACKGROUND */}
-<section className="mx-auto max-w-[1800px] px-4 pb-16 sm:px-8 md:px-12 md:pb-24 lg:px-16">
+          <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F0E4DF] px-5 py-12 text-center sm:rounded-[28px] sm:px-10 sm:py-16 md:py-20">
 
-  <div className="relative isolate overflow-hidden rounded-[22px] bg-[#F0E4DF] px-5 py-12 text-center sm:rounded-[28px] sm:px-10 sm:py-16 md:py-20">
+            {/* GIF Background */}
+            <img
+              src="/products/floating.gif"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 h-full w-full object-cover"
+            />
 
-    {/* GIF Background */}
-    <img
-      src="/products/floating.gif"
-      alt=""
-      aria-hidden="true"
-      className="absolute inset-0 -z-10 h-full w-full object-cover"
-    />
+            {/* Soft overlay for text readability */}
+            <div className="absolute inset-0 -z-10 bg-[#F0E4DF]/60" />
 
-    {/* Soft overlay for text readability */}
-    <div className="absolute inset-0 -z-10 bg-[#F0E4DF]/60" />
+            <div className="relative z-10">
 
-    <div className="relative z-10">
+              <p className="mb-4 text-[8px] uppercase tracking-[0.25em] text-[#263F35] sm:text-[9px] sm:tracking-[0.3em]">
+                A HAPPY CAT MAKES A HAPPY HOME
+              </p>
 
-      <p className="mb-4 text-[8px] uppercase tracking-[0.25em] text-[#263F35] sm:text-[9px] sm:tracking-[0.3em]">
-        A HAPPY CAT MAKES A HAPPY HOME
-      </p>
+              <h2 className="font-serif text-3xl leading-tight text-[#593F40] sm:text-4xl md:text-5xl lg:text-6xl">
+                Made with love,
+                <br />
+                for every little paw.
+              </h2>
 
-      <h2 className="font-serif text-3xl leading-tight text-[#593F40] sm:text-4xl md:text-5xl lg:text-6xl">
-        Made with love,
-        <br />
-        for every little paw.
-      </h2>
+              <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-[#795D5D] sm:text-sm">
+                Because they deserve the softest beds, the happiest playtimes and all the little things that make life special.
+              </p>
 
-      <p className="mx-auto mt-5 max-w-md text-xs leading-6 text-[#795D5D] sm:text-sm">
-        Because they deserve the softest beds, the happiest playtimes and all the little things that make life special.
-      </p>
+              <Link
+                to="/about"
+                className="mt-8 inline-flex items-center gap-3 border-b border-[#263F35] pb-2 text-[9px] uppercase tracking-[0.16em] text-[#263F35] transition-all hover:gap-5 sm:text-[10px]"
+              >
+                GET TO KNOW PAWBERRY →
+              </Link>
 
-      <Link
-        to="/about"
-        className="mt-8 inline-flex items-center gap-3 border-b border-[#263F35] pb-2 text-[9px] uppercase tracking-[0.16em] text-[#263F35] transition-all hover:gap-5 sm:text-[10px]"
-      >
-        GET TO KNOW PAWBERRY →
-      </Link>
+            </div>
 
-    </div>
+          </div>
 
-  </div>
-
-</section>
-
+        </section>
 
       </main>
-
-
-
 
     </div>
   )

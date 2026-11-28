@@ -1,0 +1,120 @@
+
+.floating-cat {
+  position: fixed;
+  z-index: 9999;
+  width: 115px;
+  height: 115px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    left 3s ease-in-out,
+    top 3s ease-in-out;
+  animation: cat-float 2.5s ease-in-out infinite;
+}
+
+.cat-illustration {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(70, 48, 40, 0.16));
+}
+
+/* Gentle idle movement */
+@keyframes cat-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+/* Tail swishing */
+.cat-tail {
+  transform-origin: 120px 80px;
+  animation: tail-swish 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes tail-swish {
+  from {
+    transform: rotate(-12deg);
+  }
+
+  to {
+    transform: rotate(15deg);
+  }
+}
+
+/* Peeking from edges */
+.floating-cat.peek {
+  animation: cat-peek 1.2s ease-in-out;
+}
+
+@keyframes cat-peek {
+  0% {
+    scale: 0.6;
+  }
+
+  60% {
+    scale: 1.12;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/* Climbing movement */
+.floating-cat.climb {
+  animation: cat-climb 1.5s ease-in-out infinite;
+}
+
+@keyframes cat-climb {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-22px) rotate(5deg);
+  }
+}
+
+/* Caught and dragged */
+.floating-cat.dragging {
+  cursor: grabbing;
+  transition: none;
+  animation: cat-caught 0.35s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 12px rgba(70, 48, 40, 0.2));
+}
+
+@keyframes cat-caught {
+  from {
+    transform: rotate(-5deg) scale(1.02);
+  }
+
+  to {
+    transform: rotate(5deg) scale(1.08);
+  }
+}
+
+/* Smaller character on mobile */
+@media (max-width: 640px) {
+  .floating-cat {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floating-cat,
+  .floating-cat *,
+  .floating-cat::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

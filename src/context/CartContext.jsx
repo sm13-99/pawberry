@@ -6,6 +6,7 @@ const CartContext = createContext()
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState({})
 
+  // ADD PRODUCT TO CART
   const addToCart = (productId) => {
     setCartItems((prev) => ({
       ...prev,
@@ -13,6 +14,7 @@ export function CartProvider({ children }) {
     }))
   }
 
+  // REMOVE PRODUCT FROM CART
   const removeFromCart = (productId) => {
     setCartItems((prev) => {
       const updated = { ...prev }
@@ -27,6 +29,12 @@ export function CartProvider({ children }) {
     })
   }
 
+  // CLEAR ENTIRE CART
+  const clearCart = () => {
+    setCartItems({})
+  }
+
+  // TOTAL CART QUANTITY
   const cartCount = Object.values(cartItems).reduce(
     (total, quantity) => total + quantity,
     0
@@ -38,6 +46,7 @@ export function CartProvider({ children }) {
         cartItems,
         addToCart,
         removeFromCart,
+        clearCart,
         cartCount,
       }}
     >

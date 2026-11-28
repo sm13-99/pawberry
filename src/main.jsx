@@ -9,6 +9,8 @@ import Cart from './pages/Cart.jsx'
 import Playground from './pages/Playground'
 import About from './pages/About'
 import BrandPage from './pages/BrandPage'
+import Checkout from './pages/Checkout'
+import OrderConfirmation from './pages/OrderConfirmation'
 
 import Footer from './components/Footer'
 import PageLoader from './components/PageLoader'
@@ -28,6 +30,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/playground" element={<Playground />} />
           <Route path="/about" element={<About />} />
           <Route path="/brand" element={<BrandPage />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-confirmation" element={<OrderConfirmation />} />
         </Routes>
 
         {/* Pawberry Loading Animation */}
