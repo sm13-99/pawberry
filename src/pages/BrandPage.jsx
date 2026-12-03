@@ -175,7 +175,7 @@ function BrandPage() {
         </div>
       </section>
 
-      {/* SIGNATURE AND COLOURS */}
+      {/* SIGNATURE AND COLOURS 
       <section className="grid md:grid-cols-2 bg-[#F7EBE7]">
         <div className="px-8 md:px-14 py-16 flex flex-col justify-center text-center border-b md:border-b-0 md:border-r border-[#DCC7C3]">
           <p className="text-[9px] tracking-[0.4em] mb-6">
@@ -211,7 +211,7 @@ function BrandPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* MOODBOARD */}
       <section className="px-3 md:px-10 py-20">

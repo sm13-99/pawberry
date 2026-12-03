@@ -111,16 +111,16 @@ function App() {
           <span className="text-lg">→</span>
         </Link>
 
-        <Link
+        {/*<Link
           to="/about"
           className="border-b border-[#80585E] pb-2 text-[10px] font-medium tracking-[0.15em] text-[#80585E] transition hover:text-[#263F35] sm:text-xs"
         >
           OUR STORY
-        </Link>
+        </Link> */}
 
       </div>
 
-      <div className="mt-10 flex items-center gap-3 text-[9px] tracking-[0.17em] text-[#8C7773] sm:text-[10px]">
+      <div className="mt-10 flex items-center gap-3 text-[9px] tracking-[0.17em] text-[#8C7773] md:text-[12px]">
         <PiPawPrintFill className="text-lg text-[#95666A]" />
         MADE FOR CATS. CHOSEN WITH LOVE.
       </div>
@@ -147,7 +147,7 @@ function App() {
               <div key={label} className="flex items-center justify-center gap-2">
                 <span className="text-xl text-[#95666A]">{icon}</span>
 
-                <span className="text-[8px] font-medium tracking-[0.12em] text-[#795D5D] sm:text-[10px]">
+                <span className="text-[8px] font-medium tracking-[0.12em] text-[#795D5D] sm:text-[12px]">
                   {label}
                 </span>
               </div>
@@ -164,7 +164,7 @@ function App() {
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 
             <div>
-              <p className="mb-3 text-[10px] tracking-[0.28em] text-[#A88BAA]">
+              <p className="mb-3 text-[12px] tracking-[0.28em] text-[#A88BAA]">
                 A LITTLE SOMETHING FOR EVERY PAW
               </p>
 
@@ -175,7 +175,7 @@ function App() {
 
             <Link
               to="/shop"
-              className="w-fit border-b border-[#263F35] pb-2 text-[10px] tracking-[0.15em] text-[#263F35] transition hover:tracking-[0.2em]"
+              className="w-fit border-b border-[#263F35] pb-2 text-[10px] tracking-[0.1em] text-[#263F35] transition hover:tracking-[0.2em]"
             >
               VIEW ALL CATEGORIES →
             </Link>

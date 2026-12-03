@@ -156,7 +156,7 @@ function Footer() {
             <span>For the love of cats.</span>
           </div>
 
-          {/* Payment methods */}
+          {/* Payment methods 
           <div className="flex flex-wrap items-center justify-center gap-2">
             {['VISA', 'Mastercard', 'UPI', 'RuPay'].map((payment) => (
               <span
@@ -166,7 +166,7 @@ function Footer() {
                 {payment}
               </span>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
 

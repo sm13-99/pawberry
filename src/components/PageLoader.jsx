@@ -1,98 +1,18 @@
 
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import './PageLoader.css'
 
 function PageLoader() {
-  const location = useLocation()
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    let showTimer
-    let hideTimer
-    let fallbackTimer
-    let observer
-    let finished = false
+    // Show loader only during the initial website load
+    const timer = setTimeout(() => {
+      setVisible(false)
+    }, 700)
 
-    const images = new Set()
-    const cleanups = []
-
-    const finish = () => {
-      if (finished) return
-      finished = true
-
-      clearTimeout(showTimer)
-      clearTimeout(fallbackTimer)
-      observer?.disconnect()
-
-      cleanups.forEach(cleanup => cleanup())
-
-      hideTimer = setTimeout(() => {
-        setVisible(false)
-      }, 400)
-    }
-
-    setVisible(false)
-
-    showTimer = setTimeout(() => {
-      if (!finished) setVisible(true)
-    }, 300)
-
-    const checkImages = () => {
-      const pending = [...document.images].filter(
-        image => !image.complete
-      )
-
-      if (pending.length === 0) {
-        finish()
-        return
-      }
-
-      pending.forEach(image => {
-        if (images.has(image)) return
-
-        images.add(image)
-
-        const handleLoad = () => {
-          if ([...document.images].every(img => img.complete)) {
-            finish()
-          }
-        }
-
-        image.addEventListener('load', handleLoad)
-        image.addEventListener('error', handleLoad)
-
-        cleanups.push(() => {
-          image.removeEventListener('load', handleLoad)
-          image.removeEventListener('error', handleLoad)
-        })
-      })
-    }
-
-    const startTimer = setTimeout(() => {
-      checkImages()
-
-      observer = new MutationObserver(checkImages)
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['src']
-      })
-    }, 0)
-
-    fallbackTimer = setTimeout(finish, 10000)
-
-    return () => {
-      finished = true
-      clearTimeout(showTimer)
-      clearTimeout(hideTimer)
-      clearTimeout(fallbackTimer)
-      clearTimeout(startTimer)
-      observer?.disconnect()
-      cleanups.forEach(cleanup => cleanup())
-    }
-  }, [location.pathname])
+    return () => clearTimeout(timer)
+  }, [])
 
   if (!visible) return null
 
